@@ -1,0 +1,113 @@
+def print_all(data):
+    """Виведення всього словника на екран."""
+    if not data:
+        print("Словник порожній.")
+    else:
+        print("\n--- Список осіб ---")
+        for key, value in data.items():
+            # value[0] - зріст, value[1] - стать
+            print(f"Прізвище: {key:15} | Зріст: {value[0]} см | Стать: {value[1]}")
+    print("-" * 40)
+
+def add_person(data):
+    """Додавання нового запису."""
+    try:
+        surname = input("Введіть прізвище (ключ): ")
+        if surname in data:
+            print("Така особа вже існує!")
+            return
+
+        height = int(input("Введіть зріст (см): "))
+        gender = input("Введіть стать (m - чоловік, f - жінка): ").lower()
+        
+        if gender not in ['m', 'f']:
+            print("Помилка: стать має бути 'm' або 'f'.")
+            return
+
+        # Зберігаємо дані у вигляді списку [зріст, стать]
+        data[surname] = [height, gender]
+        print(f"Запис '{surname}' додано успішно.")
+    except ValueError:
+        print("Помилка: зріст має бути цілим числом.")
+
+def delete_person(data):
+    """Видалення запису за ключем."""
+    key = input("Введіть прізвище для видалення: ")
+    try:
+        del data[key]
+        print(f"Запис '{key}' видалено.")
+    except KeyError:
+        print("Помилка: такого прізвища немає у словнику.")
+
+def print_sorted(data):
+    """Виведення словника за відсортованими ключами."""
+    print("\n--- Відсортований список ---")
+    sorted_keys = sorted(data.keys())
+    for key in sorted_keys:
+        value = data[key]
+        print(f"{key:15} -> Зріст: {value[0]}, Стать: {value[1]}")
+
+def calc_avg_men_height(data):
+    """Індивідуальне завдання: Середній зріст чоловіків."""
+    total_height = 0
+    men_count = 0
+    
+    for value in data.values():
+        height = value[0]
+        gender = value[1]
+        
+        if gender == 'm':
+            total_height += height
+            men_count += 1
+    
+    print("\n--- Статистика ---")
+    if men_count > 0:
+        avg = total_height / men_count
+        print(f"Кількість чоловіків: {men_count}")
+        print(f"Середній зріст чоловіків: {avg:.2f} см")
+    else:
+        print("У списку немає чоловіків.")
+
+# --- Основна частина програми ---
+
+# Початкове заповнення словника (10 осіб, як у завданні)
+# Структура: "Прізвище": [Зріст, Стать]
+people_db = {
+    "Shevchenko": [180, "m"],
+    "Bondarenko": [165, "f"],
+    "Kovalenko":  [178, "m"],
+    "Tkachenko":  [170, "f"],
+    "Melnyk":     [182, "m"],
+    "Boyko":      [160, "f"],
+    "Kravchenko": [175, "m"],
+    "Oliynyk":    [190, "m"],
+    "Moroz":      [168, "f"],
+    "Lysenko":    [174, "m"]
+}
+
+while True:
+    print("\n=== МЕНЮ ===")
+    print("1 - Показати всі записи")
+    print("2 - Додати запис")
+    print("3 - Видалити запис")
+    print("4 - Показати відсортовано")
+    print("5 - Знайти середній зріст чоловіків (Завдання варіанту)")
+    print("0 - Вихід")
+    
+    choice = input("Ваш вибір: ")
+
+    if choice == "1":
+        print_all(people_db)
+    elif choice == "2":
+        add_person(people_db)
+    elif choice == "3":
+        delete_person(people_db)
+    elif choice == "4":
+        print_sorted(people_db)
+    elif choice == "5":
+        calc_avg_men_height(people_db)
+    elif choice == "0":
+        print("Роботу завершено.")
+        break
+    else:
+        print("Невірний вибір, спробуйте ще раз.")
